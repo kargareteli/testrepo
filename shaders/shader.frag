@@ -7,14 +7,10 @@ layout(location = 0) out vec4 outColor;
 
 layout(binding = 1) uniform sampler2D texSampler;
 
-layout(push_constant) uniform PushConstants {
-    float useTexture; // 1.0 = use texture, 0.0 = use vertex color only
-} pushConstants;
-
 void main() {
+    // Sample texture and multiply with vertex color (which includes alpha from UBO)
     vec4 textureColor = texture(texSampler, fragTexCoord);
-    vec4 finalColor = mix(fragColor, textureColor * fragColor, useTexture);
-    
-    // For transparent objects, output the alpha
+    // Mix: use texture color for textured cube (white vertex color), use vertex color for green cube
+    vec4 finalColor = mix(fragColor, textureColor * fragColor, 0.5);
     outColor = finalColor;
 }
